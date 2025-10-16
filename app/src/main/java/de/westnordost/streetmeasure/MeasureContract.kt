@@ -16,25 +16,23 @@ enum class LengthUnit { METER, FOOT_AND_INCH }
 class MeasureContract : ActivityResultContract<MeasureContract.Params, Length?>() {
     data class Params(
         /** Specifies which unit should be used for display and result returned. If it is not
-         *  defined, a unit is selected based on the user's locale and he is able to switch between
-         *  units. */
+         * defined, a unit is selected based on the user's locale and he is able to switch between
+         * units. */
         val lengthUnit: LengthUnit? = null,
-        /** The precision in centimeters if lengthUnit = METER to which the measure result is
-         *  rounded.
+        /** The precision in centimeters (if lengthUnit = METER) to which the measure result is
+         * rounded. Defaults to 1.
          *
-         *  For measuring widths along several meters (road widths), it is recommended to use 10 cm,
-         *  because a higher precision cannot be achieved on average with ARCore anyway
-         *  and displaying the value in that precision may give a false sense that the measurement
-         *  is that precise.
+         * For smaller objects, a high precision (e.g., 1 cm) is useful. For larger distances,
+         * a lower precision (e.g., 10 cm) can be better, as ARCore's accuracy decreases
+         * over longer distances.
          */
         val precisionCm: Int? = null,
-        /** The precision in inches if lengthUnit = FOOT_AND_INCH to which the measure result is
-         *  rounded.
+        /** The precision in inches (if lengthUnit = FOOT_AND_INCH) to which the measure result is
+         * rounded. Defaults to 1. Must be between 1-12.
          *
-         *  For measuring widths along several meters (road widths), it is recommended to use 4
-         *  inches, because a higher precision cannot be achieved on average with ARCore anyway and
-         *  displaying the value in that precision may give a false sense that the measurement is
-         *  that precise.
+         * For smaller objects, a high precision (e.g., 1 inch) is useful. For larger distances,
+         * a lower precision (e.g., 4 inches) can be better, as ARCore's accuracy decreases
+         * over longer distances.
          * */
         val precisionInch: Int? = null,
         /** Whether to measure vertical instead of horizontal distances. */

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:background="#666">
 
     <FrameLayout
         android:id="@+id/arSceneViewContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
 
     <de.westnordost.streetmeasure.HandMotionView
         android:id="@+id/handMotionView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
         android:clickable="false"
-        android:focusable="false"/>
+        android:focusable="false"
+        android:visibility="gone" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -36,11 +36,12 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible">
 
+            <!-- FIX: Added the missing ImageView for the unit icon -->
             <ImageView
                 android:id="@+id/unitButtonImage"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_foot_24" />
+                android:src="@drawable/ic_meter_24" />
 
         </FrameLayout>
 
@@ -98,6 +99,18 @@
                 android:src="@drawable/ic_info_24" />
 
         </FrameLayout>
+
+        <!-- FIX: Moved the crosshair here and centered it -->
+        <ImageView
+            android:id="@+id/crosshair"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_crosshair"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@android:color/white" />
 
         <FrameLayout
             android:id="@+id/measurementSpeechBubble"

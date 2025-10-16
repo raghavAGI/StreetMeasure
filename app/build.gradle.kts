@@ -7,14 +7,14 @@ android {
     namespace = "de.westnordost.streetmeasure"
     compileSdk = 36
 
-    signingConfigs {
+    /*signingConfigs {
         create("release") {
             keyAlias = properties["streetmeasureKeyAlias"] as String?
             storePassword = properties["streetmeasureStorePassword"] as String?
             keyPassword = properties["streetmeasureKeyPassword"] as String?
             storeFile = file(properties["streetmeasureStoreFile"] as String)
         }
-    }
+    }*/
 
     defaultConfig {
         applicationId = "de.westnordost.streetmeasure"
@@ -26,7 +26,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            // signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -39,12 +39,12 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = "21"
+        jvmTarget = "17"
     }
 
     // for reproducible builds - see https://github.com/streetcomplete/StreetMeasure/issues/15
@@ -57,7 +57,7 @@ dependencies {
     val kotlinxCoroutinesVersion = "1.10.2"
 
     // core android stuff
-    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("com.google.android.material:material:1.13.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
@@ -72,6 +72,7 @@ dependencies {
     implementation("com.google.ar.sceneform:core:1.17.1")
 }
 
+/*
 tasks.register<UpdateAppTranslationsTask>("updateTranslations") {
     group = "streetmeasure"
     apiToken = properties["app.streetcomplete.POEditorAPIToken"] as String
@@ -96,3 +97,6 @@ tasks.register<UpdateAppTranslationsTask>("updateTranslations") {
         "measure_info_html_description"
     )
 }
+
+
+ */
